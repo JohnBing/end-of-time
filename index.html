@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070c0e" />
+    <meta name="description" content="时间的尽头 — 一场可交互的宇宙挽歌。旋转时空、逆转星尘，穿越最后的奇点。" />
+    <title>时间的尽头 · THE END OF TIME</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <canvas id="universe" tabindex="0" aria-label="交互式三维宇宙：拖动旋转，滚轮缩放，点击黑洞释放引力波"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="loading" id="loading" role="status">
+      <div class="loading-orbit"><i></i><i></i><span>∞</span></div>
+      <p>正在抵达，最后一束光。</p>
+      <small>ASSEMBLING THE LAST UNIVERSE</small>
+    </div>
+    <div class="app-shell" id="interface">
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="重置宇宙视角" id="home">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="11"/><ellipse cx="20" cy="20" rx="19" ry="6" transform="rotate(-42 20 20)"/><circle cx="20" cy="20" r="3"/></svg>
+          <span>终末观测站<small>THE LAST OBSERVATORY</small></span>
+        </a>
+        <div class="coordinates"><span class="live-dot"></span> LIVE FROM THE EDGE OF ETERNITY</div>
+        <button class="icon-button" id="help-toggle" aria-label="交互指南" aria-expanded="false">?</button>
+      </header>
+
+      <main class="introduction">
+        <div class="eyebrow"><span class="short-line"></span> AN INTERACTIVE COSMIC ELEGY</div>
+        <h1>时间的<span>尽头<span class="title-dot">。</span></span></h1>
+        <div class="english-title">The end of time.</div>
+        <p class="poem" id="poem">当最后一颗恒星熄灭，<br>时间，是否还记得流淌的方向？</p>
+        <button class="journey-button" id="journey"><span class="button-orbit">↗</span><span>穿越奇点<small>ENTER THE SINGULARITY</small></span></button>
+        <div class="chapter-caption"><span id="chapter-index">01 / 03</span><span id="chapter-name">余烬纪元 · THE EMBER AGE</span></div>
+      </main>
+
+      <nav class="epochs" aria-label="宇宙阶段">
+        <span class="rail-label">CHAPTERS OF ETERNITY</span>
+        <button class="epoch active" data-epoch="0" aria-pressed="true"><span>01</span><b>余烬</b><i></i></button>
+        <button class="epoch" data-epoch="1" aria-pressed="false"><span>02</span><b>逆流</b><i></i></button>
+        <button class="epoch" data-epoch="2" aria-pressed="false"><span>03</span><b>新生</b><i></i></button>
+      </nav>
+
+      <div class="object-caption" aria-hidden="true"><span class="caption-cross">+</span><div>奇点 / SINGULARITY<small>BEYOND SPACE. BEYOND TIME.</small></div></div>
+      <div class="scene-hint" id="scene-hint"><span class="mouse-symbol"></span><span>拖动探索<span class="hint-divider">/</span>滚轮靠近<span class="hint-divider">/</span>点击暗核</span></div>
+
+      <footer class="instrument-panel">
+        <section class="time-readout"><span class="instrument-label">距宇宙终焉 / T −</span><div><span id="time-number">10</span><sup>100</sup><small> YEARS</small></div><span class="readout-note" id="status-note">时间正在消逝</span></section>
+        <section class="time-control" aria-label="时间控制">
+          <div class="time-topline"><label for="time-speed" class="instrument-label">时间流速 <span>/ TIME FLOW</span></label><output for="time-speed" id="speed-output">+1.00 ×</output></div>
+          <div class="slider-row"><button class="play-button" id="play-toggle" aria-label="暂停时间" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12M13 3v12"/></svg></button><div class="range-wrap"><input type="range" id="time-speed" min="-2" max="2" value="1" step="0.05" aria-label="时间流速，负数为倒流"/><div class="range-ticks"><span>−2</span><span>0</span><span>+2</span></div></div><button class="reverse-button" id="reverse" aria-label="逆转时间" title="逆转时间 · R">↶</button></div>
+        </section>
+        <section class="tools"><button class="tool-button" id="sound-toggle" aria-label="开启环境音" aria-pressed="false"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span id="sound-label">声音关闭</span></button><button class="tool-button" id="quality-toggle" title="切换画面精度">画质 <span id="quality-label">精致</span></button><button class="icon-button expand" id="immersive" aria-label="切换沉浸模式" title="沉浸模式 · H">⛶</button></section>
+      </footer>
+      <div class="bottom-line"><span>A SMALL EXPERIMENT IN INFINITY</span><span>在无穷之中，与你相遇。<span class="tiny-star">✳</span></span></div>
+    </div>
+    <button id="exit-immersive" aria-label="退出沉浸模式">退出沉浸 <span>H / ESC</span></button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="transition-veil" id="transition-veil"><span id="transition-text">时间之外，仍有回响。</span></div>
+    <dialog id="help-dialog">
+      <button class="close-help icon-button" id="help-close" aria-label="关闭交互指南">×</button>
+      <span class="eyebrow">FIELD NOTES / 观测手册</span><h2>你，是最后的观测者。</h2>
+      <p>这里没有终点。只有你与一座仍在呼吸的宇宙。</p>
+      <dl><div><dt>鼠标拖动 / 单指滑动</dt><dd>自由环绕奇点</dd></div><div><dt>滚轮 / 双指缩放</dt><dd>靠近或远离</dd></div><div><dt>点击黑洞</dt><dd>释放引力波</dd></div><div><dt>空格</dt><dd>暂停 / 继续时间</dd></div><div><dt>R</dt><dd>逆转时间方向</dd></div><div><dt>H / Esc</dt><dd>进入 / 退出沉浸模式</dd></div><div><dt>双击画面</dt><dd>回到初始视角</dd></div></dl>
+      <p class="help-note">耳机能带来更完整的体验。声音默认关闭。<br>艺术化宇宙想象，并非天体物理模拟。</p>
+    </dialog>
+    <output id="telemetry" hidden aria-hidden="true"></output>
+    <div id="fatal-error" hidden><h2>这个宇宙需要 WebGL 2</h2><p>请在支持硬件加速的新版 Chrome、Edge 或 Safari 中打开。</p><button onclick="location.reload()">重新尝试</button></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
